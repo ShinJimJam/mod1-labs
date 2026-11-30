@@ -9,29 +9,31 @@ import javax.swing.*;
 
 public class Game extends Canvas {
 
-    // Array to hold three balls
+//Array to hold three balls
     private Ball[] balls = new Ball[3];
 
     public static void main(String[] args) {
         new Game();
     }
 
-    // Game constructor
+//Game constructor
     Game() {
-
         JFrame frame = new JFrame();
+        
+//Set the playing area dimensions        
+        Ball.setWorld(300, 300);
 
-        // Create three balls
-        balls[0] = new Ball(50, 50, 20, 20);
-        balls[1] = new Ball(100, 100, 30, 30);
-        balls[2] = new Ball(150, 150, 40, 40);
+//Create three balls
+        balls[0] = new Ball(25, 50, 30, 20);
+        balls[1] = new Ball(14, 100, 40, 30);
+        balls[2] = new Ball(75, 150, 50, 40);
 
         this.setSize(400, 400);
 
         frame.add(this);
         frame.pack();
 
-        // Create animation timer
+//Create animation timer
         Timer t = new Timer();
 
         TimerTask tt = new TimerTask() {
@@ -43,7 +45,7 @@ public class Game extends Canvas {
 
         t.schedule(tt, 0, 50);
 
-        // Stop timer when window closes
+//Stop timer when window closes
         frame.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
@@ -55,7 +57,7 @@ public class Game extends Canvas {
         frame.setVisible(true);
     }
 
-    // Move balls and refresh canvas
+//Move balls and refresh canvas
     public void draw() {
 
         for (Ball ball : balls) {
@@ -65,15 +67,17 @@ public class Game extends Canvas {
         this.repaint();
     }
 
-    // Draw playing area and balls
+//Draw playing area and balls
     public void paint(Graphics g) {
 
-        // Draw the playing area
-        g.drawRect(0, 0, 300, 300);
+//Draw the playing area
+    	g.setColor(Color.RED);
+        g.fillRect(0, 0, Ball.worldW, Ball.worldH);
 
-        // Draw each ball
+//Draw each ball
+        g.setColor(Color.BLUE);
         for (Ball ball : balls) {
-            g.drawOval(ball.x, ball.y, ball.w, ball.h);
+            g.fillOval(ball.x, ball.y, ball.w, ball.h);
         }
 
     }

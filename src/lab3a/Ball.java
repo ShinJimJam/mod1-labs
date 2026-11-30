@@ -2,8 +2,18 @@ package lab3a;
 
 public class Ball {
 
-    public int x, y, w, h;
+// Shared world dimensions
+    public static int worldW;
+    public static int worldH;
+    
+// Set the shared world dimensions    
+    public static void setWorld(int w, int h) {
+    	worldW = w;
+    	worldH = h;
+    }
 
+// Individual ball properties
+    public int x, y, w, h;
     private int dirX, dirY;
 
 // Constructor
@@ -22,7 +32,7 @@ public class Ball {
 // Constructor with default direction
     public Ball(int x, int y, int w, int h) {
 
-        this(x, y, w, h, 1, 1);
+        this(x, y, w, h, 4, 4);
 
     }
     
@@ -32,7 +42,7 @@ public class Ball {
         x = x + dirX;
         y = y + dirY;
 
- // Check left boundary
+// Check left boundary
         if (x < 0) {
             x = 0;
             dirX = -dirX;
@@ -45,14 +55,14 @@ public class Ball {
         }
 
 // Check right boundary
-        if (x > 300 - w) {
-            x = 300 - w;
+        if (x > Ball.worldW - w) {
+            x = Ball.worldW - w;
             dirX = -dirX;
         }
 
 // Check bottom boundary
-        if (y > 300 - h) {
-            y = 300 - h;
+        if (y > Ball.worldH - h) {
+            y = Ball.worldH - h;
             dirY = -dirY;
         }
 
