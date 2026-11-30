@@ -12,6 +12,25 @@ public class Game extends Canvas {
     private Shape[] shapes = new Shape[3];
 
     public static void main(String[] args) {
+    	
+    	String name = "Alexander";
+    	System.out.println(name.charAt(2));
+    	System.out.println(name.toLowerCase());
+    	System.out.println(name.toUpperCase());
+    	
+    	for (char letter : name.toCharArray()) {
+    	    System.out.print(letter + "\t");
+    	}
+
+    	System.out.println();
+    	System.out.println(name.startsWith("Alex"));
+    	System.out.println(name.endsWith("der"));
+    	System.out.println(name.indexOf('a'));
+    	System.out.println(name.indexOf('z'));
+    	String fullname = name + " Smith";
+    	System.out.println(fullname);
+    	
+    	
         new Game();
     }
 
