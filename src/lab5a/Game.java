@@ -1,4 +1,4 @@
-package lab5;
+package lab5a;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class Game extends Canvas {
 
-//stringArray to hold three balls    
+// ArrayList to hold Shapes    
     private ArrayList<Shape> shapes = new ArrayList<>();
 
     public static void main(String[] args) {	
@@ -24,7 +24,7 @@ public class Game extends Canvas {
 //Set the playing area dimensions        
         Shape.setWorld(300, 300);
         
-// Create / add three different shapes to the stringArray
+// Add three different Shapes to the ArrayList
         shapes.add(new Shape(25, 50, 30, 20, 4, 4, ShapeType.Rectangle));
         shapes.add(new Shape(14, 100, 40, 30, 4, 4, ShapeType.Oval));
         shapes.add(new Shape(75, 150, 50, 40, 4, 4, ShapeType.RoundRectangle));
@@ -58,7 +58,7 @@ public class Game extends Canvas {
         frame.setVisible(true);
     }
 
-//Move balls and refresh canvas
+//Move Shapes and refresh canvas
     public void draw() {
 
         for (Shape shape :shapes) {
@@ -68,7 +68,7 @@ public class Game extends Canvas {
         this.repaint();
     }
 
-//Draw playing area and balls
+//Draw playing area and shapes
     public void paint(Graphics g) {
 
 //Draw the playing area
