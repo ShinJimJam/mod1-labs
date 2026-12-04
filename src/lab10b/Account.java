@@ -31,6 +31,8 @@ public class Account implements Comparable<Account> {
     @Override
     public int compareTo(Account other) {
         return this.owner.compareTo(other.owner);
+        //return (int) (this.balance - other.balance);
+        //return Integer.compare(this.id, other.id);
     }
 
 }
